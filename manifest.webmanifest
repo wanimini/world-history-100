@@ -1,0 +1,16 @@
+{
+  "name": "세상을 바꾼 세계사 100대 사건",
+  "short_name": "세계사 100",
+  "description": "세계사 100대 사건을 그림과 지도, 쉬운 설명으로 공부하는 사이트",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#18463c",
+  "theme_color": "#18463c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

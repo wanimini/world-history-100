@@ -16,3 +16,11 @@
 `unsure`에는 적어 둔 출처에서 연도나 숫자를 직접 확인하지 못한 문장을 모았습니다. 상세 화면의 출처 아래에 표시됩니다.
 
 `manifest.webmanifest`, `icons/`, `sw.js`는 휴대폰 홈 화면 아이콘과 오프라인 보기를 위한 파일입니다.
+
+## 입체 화면
+
+- `#globe` 지구본, `#hall` 3D 전시관, `#models` 입체 모형 12개입니다. `js/space.js`가 화면을 열고 닫습니다.
+- `js/solid.js`는 지구본과 카메라, `js/models.js`는 모형의 모양, `js/data/models.js`는 모형 설명입니다.
+- `js/data/places.js`는 사건 위치(경도, 위도), `js/data/earth.js`는 Natural Earth(퍼블릭 도메인)의 해안선과 국경입니다.
+- `js/vendor/three.js`는 three.js r188에서 필요한 부분만 묶은 파일입니다. MIT 라이선스이며 파일 맨 위에 전문이 있습니다.
+- 모형은 모두 코드로 직접 만들었고, `images/solid/`는 그 화면을 찍은 미리보기입니다.

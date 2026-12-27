@@ -138,7 +138,7 @@
       var d = D[e.n];
       return '<a class="card" data-era="' + e.era + '" href="#event-' + e.n + '"><img loading="lazy" decoding="async" src="' + thumb(d.img.src) + '" alt="">' +
         '<div class="meta">' + no(e) + "<span>" + esc(e.year) + "</span><span>" + (done[e.n] ? "읽음" : esc(e.regions.join(", "))) + "</span></div>" +
-        '<div class="in"><h3>' + esc(e.title) + "</h3><p>" + esc(d.summary) + "</p></div></a>";
+        '<div class="in"><h3>' + esc(e.title) + "</h3><p>" + esc(d.summary) + "</p>" + (window.MODELS[e.n] ? "<small>돌려 보는 입체 모형이 있습니다</small>" : "") + "</div></a>";
     }).join("") || '<div class="empty"><p>조건에 맞는 사건이 없습니다. 검색어를 줄이거나 필터를 풀어 보세요.</p><p><button type="button" class="go" id="reset" style="margin-top:16px">조건 모두 지우기</button></p></div>';
   }
   $("filters").addEventListener("input", filter);
@@ -182,7 +182,8 @@
       "<br>라이선스: " + (g.licenseUrl ? '<a href="' + esc(g.licenseUrl) + '" target="_blank" rel="noopener">' + esc(g.license) + "</a>" : esc(g.license)) + (g.edit ? " (" + esc(g.edit) + ")" : "") +
       "</small></figcaption></figure></div></header>" +
       '<div class="wrap ev-body"><div class="ev-main">' +
-      whereMap(d) +
+      whereMap(d) + '<p class="to3d"><a href="#globe-' + e.n + '">지구본에서 보기</a><a href="#hall-' + e.n + '">3D 전시관에서 보기</a></p>' +
+      (window.MODELS[e.n] ? '<section class="solidbox"><h2>입체로 살펴보기</h2>' + window.SPACE.box(e.n) + "</section>" : "") +
       "<section><h2>사건이 일어나기 전</h2>" + d.background.map(function (x) { return "<p>" + m(x) + "</p>"; }).join("") + "</section>" +
       "<section><h2>왜 일어났을까</h2>" + list(d.cause, "ul") + "</section>" +
       "<section><h2>어떻게 펼쳐졌을까</h2>" + '<ol class="steps">' + d.course.map(function (x) { return "<li><h3>" + esc(x[0]) + "</h3><p>" + m(x[1]) + "</p></li>"; }).join("") + "</ol></section>" +
@@ -197,6 +198,7 @@
       }).join("") + "</ul>" + (d.unsure ? '<details class="unsure"><summary>출처에서 확인하지 못한 내용 ' + d.unsure.length + "개</summary><p>위 출처에서 연도나 숫자를 직접 찾지 못한 문장입니다. 과제에 쓸 때는 다른 자료로 한 번 더 확인하세요.</p><ul>" + d.unsure.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>" : "") + "</section></aside></div>" +
       '<div class="wrap ev-end"><button type="button" class="go" id="mark" aria-pressed="false"></button><nav aria-label="다른 사건">' +
       (prev ? '<a href="#event-' + prev.n + '">이전: ' + prev.n + ". " + esc(prev.title) + "</a>" : "") + (next ? '<a href="#event-' + next.n + '">다음: ' + next.n + ". " + esc(next.title) + "</a>" : '<a href="#review">복습하러 가기</a>') + "</nav></div>";
+    if (window.MODELS[e.n]) window.SPACE.start(v.querySelector(".m3"));
     function label() { $("mark").textContent = done[e.n] ? "읽음 표시 지우기" : "다 읽었어요"; $("mark").className = done[e.n] ? "go alt" : "go"; $("mark").setAttribute("aria-pressed", !!done[e.n]); }
     label();
     $("mark").onclick = function () {
@@ -224,8 +226,17 @@
   var homeY = 0, onHome = true;
   function jump(y) { window.scrollTo({ top: y, behavior: "instant" }); }
   function route(first) {
-    var h = location.hash, k = /^#event-(\d+)$/.exec(h), e = k && byN(+k[1]);
-    closePop();
+    var h = location.hash, k = /^#event-(\d+)$/.exec(h), e = k && byN(+k[1]), sp = /^#(globe|hall|models)(?:-(\d+))?$/.exec(h);
+    closePop(); window.SPACE.stop();
+    $("view-space").hidden = !sp; document.body.classList.toggle("in-space", !!sp && sp[1] !== "models");
+    if (sp) {
+      $("view-home").hidden = $("view-event").hidden = true; onHome = false;
+      document.title = { globe: "지구본", hall: "3D 전시관", models: "입체 모형" }[sp[1]] + " | 세계사 100대 사건";
+      if (sp[1] !== "hall") jump(0);
+      window.SPACE.open(sp[1], sp[2] ? +sp[2] : 0);
+      if (first !== true) $("main").focus({ preventScroll: true });
+      return;
+    }
     if (e) {
       openEvent(e);
       $("view-home").hidden = true; $("view-event").hidden = false; onHome = false; setTimeout(placeLabels, 0); placeLabels();
@@ -235,7 +246,7 @@
       return;
     }
     var was = onHome;
-    $("view-home").hidden = false; $("view-event").hidden = true; onHome = true;
+    $("view-home").hidden = false; $("view-event").hidden = true; onHome = true; window.SPACE.hero();
     document.title = "세계사 100대 사건";
     if (!was) {
       var s = h.length > 1 && $(h.slice(1));
@@ -243,7 +254,7 @@
     }
   }
   document.addEventListener("click", function (ev) {
-    var a = ev.target.closest('a[href^="#event-"]');
+    var a = ev.target.closest('a[href^="#event-"],a[href^="#globe"],a[href^="#hall"],a[href^="#models"]');
     if (a && onHome) homeY = scrollY;
   }, true);
   window.addEventListener("hashchange", route);
@@ -321,5 +332,6 @@
   }
   $("modes").onclick = function (ev) { var b = ev.target.closest("button"); if (b) setMode(b.dataset.mode); };
 
+  window.SPACE.init({ esc: esc, thumb: thumb, byN: byN, jump: jump, still: still });
   showProgress(); filter(); setMode("quiz"); route(true);
 })();

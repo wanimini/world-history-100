@@ -30,8 +30,9 @@ if (/^http/.test(location.protocol) && window.top === window) {
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#home">세계사 100대 사건</a>
+    <a class="brand" href="#home">세계사 100<span>대 사건</span></a>
     <nav aria-label="주요 메뉴">
+      <a href="#solid">입체</a>
       <a href="#timeline">연표</a>
       <a href="#events">사건</a>
       <a href="#review">복습</a>
@@ -47,15 +48,26 @@ if (/^http/.test(location.protocol) && window.top === window) {
         <h1>세상을 바꾼<br>세계사 100대 사건</h1>
         <p>농사의 시작부터 생성형 AI까지, 원인과 결과를 따라가며 읽습니다. 같은 때 한국에서는 무슨 일이 있었는지도 함께 살펴봅니다.</p>
         <div class="hero-act">
-          <a class="btn solid" href="#timeline">연표 따라가기</a>
+          <a class="btn solid" href="#hall">3D 전시관 들어가기</a>
           <a class="btn line" href="#events">사건 찾아보기</a>
         </div>
         <p class="progress" id="progress" aria-live="polite"></p>
       </div>
-      <a class="hero-pic" href="#event-27">
-        <img src="images/27-janggyeongpanjeon.webp" alt="팔만대장경 경판이 빼곡히 꽂힌 해인사 장경판전의 긴 통로" width="1280" height="853" fetchpriority="high">
-        <span class="plate"><b>대몽 항쟁과 팔만대장경</b>1231~1259년, 고려</span>
+      <a class="hero-pic" href="#globe" aria-label="지구본으로 사건 찾아가기">
+        <img src="images/solid/globe.webp" alt="사건이 일어난 곳에 핀을 꽂은 지구본" width="1100" height="1000" fetchpriority="high">
+        <span class="live" id="hero-globe"></span>
+        <span class="plate"><b>지구본 돌려 보기</b>핀 하나가 사건 하나입니다</span>
       </a>
+    </section>
+
+    <section class="wrap sec sol" id="solid" aria-labelledby="so-h">
+      <h2 id="so-h">입체로 공부하기</h2>
+      <p class="note">걸어 보고, 돌려 보고, 속을 들여다보면 글로만 읽을 때보다 오래 기억에 남습니다.</p>
+      <div class="sol-in">
+        <a class="sol-hall" href="#hall"><img src="images/solid/hall.webp" alt="" loading="lazy" width="1200" height="750"><span><b>걸어 다니는 3D 전시관</b>화면을 밀면 앞으로 걸어갑니다. 벽에 걸린 그림 100점을 시대 순서로 만나 보세요.</span></a>
+        <a href="#globe"><img src="images/solid/globe-wide.webp" alt="" loading="lazy" width="900" height="560"><span><b>지구본으로 떠나는 시간 여행</b>사건이 일어난 곳으로 차례차례 날아갑니다.</span></a>
+        <a href="#models"><img src="images/solid/43.webp" alt="" loading="lazy" width="900" height="600"><span><b>손으로 돌려 보는 모형 12개</b>거북선, 피라미드, DNA를 이리저리 돌려 보세요.</span></a>
+      </div>
     </section>
 
     <section class="tl" id="timeline" aria-labelledby="tl-h">
@@ -102,11 +114,13 @@ if (/^http/.test(location.protocol) && window.top === window) {
   </div>
 
   <article id="view-event" hidden></article>
+  <div id="view-space" hidden></div>
 </main>
 
 <footer class="wrap foot">
   <p>글은 백과사전, 박물관, 정부 기관, 논문을 참고해 새로 썼습니다. 그림마다 작가와 출처, 라이선스를 적었고, 출처마다 어떻게 확인했는지 표시했습니다.</p>
   <p>글꼴: Hahmlet, Exhibit Sans KR(IBM Plex Sans KR에서 필요한 글자만 골라 이름을 바꾼 글꼴). 모두 SIL 오픈 폰트 라이선스를 따릅니다.</p>
+  <p>입체 화면: three.js(MIT 라이선스)로 직접 만들었습니다. 지구본의 해안선과 국경은 Natural Earth(퍼블릭 도메인) 자료이며 오늘날의 것입니다.</p>
 </footer>
 
 <div class="pop" id="pop" role="dialog" aria-label="낱말 풀이" hidden></div>
@@ -119,6 +133,8 @@ if (/^http/.test(location.protocol) && window.top === window) {
 <script src="js/data/era-4.js"></script>
 <script src="js/data/era-5.js"></script>
 <script src="js/data/era-6.js"></script>
+<script src="js/data/models.js"></script>
+<script src="js/space.js"></script>
 <script src="js/app.js"></script>
 <dialog id="bigmap" aria-label="큰 지도"><button type="button">닫기</button><div></div></dialog>
 </body>
